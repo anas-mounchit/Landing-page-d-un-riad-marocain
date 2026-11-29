@@ -880,3 +880,9 @@ a:focus-visible,
     transition: none !important;
   }
 }
+
+/* Nom de l'auteur dans le footer */
+.footer-note .footer-author {
+  font-weight: 700;
+  color: var(--safran);
+}
