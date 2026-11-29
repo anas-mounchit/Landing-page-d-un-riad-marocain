@@ -214,8 +214,9 @@ main > .hero {
   padding-top: 8rem;
   padding-bottom: 3rem;
   color: var(--chaux);
-  /* deux couches : un dégradé sombre (lisibilité) PAR-DESSUS la photo */
+  /* trois couches : deux dégradés sombres (lisibilité) PAR-DESSUS la photo */
   background-image:
+    linear-gradient(to right, rgba(26, 20, 14, 0.7) 0%, rgba(26, 20, 14, 0.2) 55%, rgba(26, 20, 14, 0) 75%),
     linear-gradient(to top, rgba(26, 20, 14, 0.85) 0%, rgba(26, 20, 14, 0.25) 55%, rgba(26, 20, 14, 0) 80%),
     url("images/hero-koutoubia.jpg");
   background-size: cover;
@@ -240,7 +241,7 @@ main > .hero {
 }
 
 .hero-content {
-  max-width: 760px;
+  max-width: 620px;  /* le titre passe à la ligne avant le minaret */
 }
 
 .hero-kicker {
