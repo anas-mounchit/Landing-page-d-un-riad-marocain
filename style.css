@@ -210,7 +210,8 @@ main > .hero {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;   /* le texte se place en bas de l'image */
-  min-height: calc(100vh - 4.5rem);
+  /* hauteur de l'écran, mais jamais plus de 880px sur les très grands écrans */
+  min-height: min(calc(100vh - 4.5rem), 880px);
   padding-top: 8rem;
   padding-bottom: 3rem;
   color: var(--chaux);
@@ -286,4 +287,64 @@ main > .hero {
   font-weight: 400;
   line-height: 1.1;
   color: var(--safran);
+}
+
+/* ============================================================
+   8. GALERIE (CSS Grid)
+   ============================================================ */
+.gallery {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  grid-template-rows: 260px 260px;
+  gap: 1rem;
+  /* On "dessine" la grille : chaque nom = une case occupée par une photo */
+  grid-template-areas:
+    "fontaine patio  place place"
+    "fontaine tajine vue   vue";
+}
+
+.gallery-item--fontaine { grid-area: fontaine; }
+.gallery-item--patio    { grid-area: patio; }
+.gallery-item--tajine   { grid-area: tajine; }
+.gallery-item--place    { grid-area: place; }
+.gallery-item--vue      { grid-area: vue; }
+
+.gallery-item {
+  position: relative;
+  margin: 0;
+  overflow: hidden;           /* l'image zoomée ne dépasse pas du cadre */
+  background-color: var(--sable);
+}
+
+/* La grande photo prend la forme d'une arche marocaine */
+.gallery-item--fontaine {
+  border-radius: 999px 999px 0 0;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;          /* remplit la case sans déformer la photo */
+  transition: transform 0.6s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+.gallery-item figcaption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 0.4rem 0.9rem;
+  background-color: var(--chaux);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Sur la fontaine, la légende est centrée sous l'arche */
+.gallery-item--fontaine figcaption {
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
 }
