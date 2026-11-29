@@ -644,3 +644,202 @@ main > .reviews-section {
   font-size: 0.85rem;
   opacity: 0.6;
 }
+
+/* ============================================================
+   13. RESPONSIVE : TABLETTE (jusqu'à 960px)
+   ============================================================ */
+@media (max-width: 960px) {
+  .main-nav ul {
+    gap: 1.25rem;
+  }
+
+  /* Galerie : 2 colonnes, on redessine les zones */
+  .gallery {
+    grid-template-columns: 1.2fr 1fr;
+    grid-template-rows: 220px 220px 240px 240px;
+    grid-template-areas:
+      "fontaine patio"
+      "fontaine tajine"
+      "place    place"
+      "vue      vue";
+  }
+
+  /* Chambres : une carte par ligne, photo à gauche et texte à droite */
+  .rooms {
+    grid-template-columns: 1fr;
+  }
+
+  .room-card {
+    flex-direction: row;
+    gap: 1.5rem;
+    padding: 1rem;
+  }
+
+  .room-card img {
+    width: 38%;
+    flex-shrink: 0;
+  }
+
+  .room-body {
+    padding: 0.5rem 0 0;
+  }
+
+  .room-body .room-price {
+    margin: auto 0 0;
+    padding: 1rem 0 0;
+  }
+
+  /* Avis : les uns sous les autres */
+  .reviews {
+    grid-template-columns: 1fr;
+    max-width: 640px;
+  }
+
+  .review:nth-child(2) {
+    margin-top: 0;
+  }
+
+  /* Contact : formulaire au-dessus, carte en dessous */
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Footer : 2 colonnes */
+  .site-footer {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ============================================================
+   14. RESPONSIVE : TÉLÉPHONE (jusqu'à 600px)
+   ============================================================ */
+@media (max-width: 600px) {
+  html {
+    scroll-padding-top: 7.5rem;   /* le header est plus haut sur mobile */
+  }
+
+  body {
+    font-size: 1rem;
+  }
+
+  /* Header : logo + bouton sur la 1re ligne, menu sur la 2e */
+  .site-header {
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0;
+  }
+
+  .main-nav {
+    order: 3;                 /* le menu passe après le bouton */
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .main-nav ul {
+    overflow-x: auto;         /* si le menu est trop long, il défile */
+    padding-bottom: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .logo-text {
+    font-size: 1.25rem;
+  }
+
+  /* Accueil */
+  main > .hero {
+    min-height: 82vh;
+    padding-top: 5rem;
+    padding-bottom: 2rem;
+    background-position: 60% center;
+    /* sur un écran étroit, le texte couvre la photo : dégradé plus sombre */
+    background-image:
+      linear-gradient(to top, rgba(26, 20, 14, 0.9) 0%, rgba(26, 20, 14, 0.6) 55%, rgba(26, 20, 14, 0.25) 100%),
+      url("images/hero-koutoubia.jpg");
+  }
+
+  .hero-text {
+    font-size: 1.05rem;
+  }
+
+  .hero .btn {
+    display: block;           /* bouton pleine largeur, facile à toucher */
+    text-align: center;
+  }
+
+  .hero-facts {
+    gap: 1.25rem;
+    margin-top: 2rem;
+    font-size: 0.85rem;
+  }
+
+  .hero-facts strong {
+    font-size: 1.6rem;
+  }
+
+  .section-head {
+    margin-bottom: 2rem;
+  }
+
+  /* Galerie : la fontaine en haut, pleine largeur */
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 340px 170px 190px 190px;
+    gap: 0.6rem;
+    grid-template-areas:
+      "fontaine fontaine"
+      "patio    tajine"
+      "place    place"
+      "vue      vue";
+  }
+
+  .gallery-item figcaption {
+    font-size: 0.8rem;
+  }
+
+  /* Chambres : on revient à photo au-dessus, texte en dessous */
+  .room-card {
+    flex-direction: column;
+    gap: 0;
+    padding: 0.75rem 0.75rem 0;
+  }
+
+  .room-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+  }
+
+  .room-body {
+    padding: 1.25rem 0.25rem 0;
+  }
+
+  .room-body .room-price {
+    margin: auto -0.75rem 0;
+    padding: 1rem 1rem;
+  }
+
+  /* Formulaire : une seule colonne */
+  .contact-form {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row,
+  .form-row--half {
+    grid-column: span 1;
+  }
+
+  .contact-form .btn {
+    justify-self: stretch;
+  }
+
+  .map {
+    min-height: 280px;
+  }
+
+  /* Footer : une seule colonne */
+  .site-footer {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding-top: 3rem;
+  }
+}
