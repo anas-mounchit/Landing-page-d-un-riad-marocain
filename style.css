@@ -564,3 +564,12 @@ main > .reviews-section {
   font-style: normal;
   line-height: 1.7;
 }
+
+/* Carte Google Maps */
+.map {
+  width: 100%;
+  min-height: 340px;
+  flex-grow: 1;               /* la carte prend la hauteur du formulaire */
+  border: 0;
+  filter: sepia(0.25) saturate(0.85);   /* teinte légèrement la carte aux couleurs du site */
+}
