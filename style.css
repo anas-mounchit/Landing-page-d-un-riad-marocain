@@ -1,1 +1,133 @@
-/* Riad Zaâfrane — feuille de style principale */
+/* ============================================================
+   Riad Zaâfrane — feuille de style principale
+   ============================================================ */
+
+/* ---------- 1. Variables : couleurs, polices, espacements ---------- */
+:root {
+  /* Couleurs inspirées des matériaux d'un riad */
+  --chaux: #f4ecdf;        /* mur passé à la chaux (fond principal) */
+  --sable: #e9dcc5;        /* fond secondaire */
+  --encre: #241f1a;        /* texte */
+  --encre-douce: #5c5248;  /* texte secondaire */
+  --terre: #b0502a;        /* tadelakt terre cuite (couleur d'action) */
+  --terre-fonce: #8c3c1d;
+  --safran: #e2a434;       /* accents */
+  --zellige: #1d4a45;      /* vert profond des carreaux */
+
+  /* Polices */
+  --font-titre: "Gloock", Georgia, serif;
+  --font-texte: "Karla", "Segoe UI", Arial, sans-serif;
+  --font-arabe: "Reem Kufi", "Segoe UI", sans-serif;
+
+  /* Espacements */
+  --marge-page: clamp(1.25rem, 5vw, 4.5rem);   /* marge à gauche et à droite */
+  --espace-section: clamp(4rem, 10vw, 8rem);   /* espace entre les sections */
+  --largeur-max: 1200px;
+}
+
+/* ---------- 2. Remise à zéro légère ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* le header fixe ne cache pas les titres */
+}
+
+body {
+  margin: 0;
+  background-color: var(--chaux);
+  color: var(--encre);
+  font-family: var(--font-texte);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---------- 3. Typographie ---------- */
+h1,
+h2,
+h3 {
+  margin: 0 0 1rem;
+  font-family: var(--font-titre);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 5.5vw, 4.6rem);
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+}
+
+h3 {
+  font-size: 1.6rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: inherit;
+}
+
+/* ---------- 4. Sections : marges générales ---------- */
+main > section {
+  padding: var(--espace-section) var(--marge-page);
+}
+
+.section-head {
+  max-width: 640px;
+  margin-bottom: 3rem;
+}
+
+.section-head p {
+  color: var(--encre-douce);
+}
+
+/* petit sur-titre numéroté : "01 — Le riad"
+   (.section-head .section-number est plus précis que .section-head p, donc il gagne) */
+.section-head .section-number {
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--terre);
+}
+
+/* ---------- 5. Boutons ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.9rem 1.8rem;
+  border: none;
+  border-radius: 2px;
+  background-color: var(--terre);
+  color: var(--chaux);
+  font-family: var(--font-texte);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn:hover {
+  background-color: var(--terre-fonce);
+}
+
+.btn-small {
+  padding: 0.55rem 1.2rem;
+  font-size: 0.9rem;
+}
