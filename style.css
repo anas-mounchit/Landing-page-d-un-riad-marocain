@@ -201,3 +201,88 @@ main > section {
   color: var(--terre);
   border-bottom-color: var(--safran);
 }
+
+/* ============================================================
+   7. SECTION D'ACCUEIL (hero)
+   ============================================================ */
+main > .hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;   /* le texte se place en bas de l'image */
+  min-height: calc(100vh - 4.5rem);
+  padding-top: 8rem;
+  padding-bottom: 3rem;
+  color: var(--chaux);
+  /* deux couches : un dégradé sombre (lisibilité) PAR-DESSUS la photo */
+  background-image:
+    linear-gradient(to top, rgba(26, 20, 14, 0.85) 0%, rgba(26, 20, 14, 0.25) 55%, rgba(26, 20, 14, 0) 80%),
+    url("images/hero-koutoubia.jpg");
+  background-size: cover;
+  background-position: center 30%;
+}
+
+/* Frise colorée sous l'image, comme une bordure de zellige */
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -10px;
+  height: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--terre) 0 28px,
+    var(--safran) 28px 36px,
+    var(--zellige) 36px 64px,
+    var(--safran) 64px 72px
+  );
+}
+
+.hero-content {
+  max-width: 760px;
+}
+
+.hero-kicker {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--safran);
+}
+
+.hero h1 {
+  margin-bottom: 1.25rem;
+}
+
+.hero-text {
+  max-width: 520px;
+  margin-bottom: 2rem;
+  font-size: 1.15rem;
+  opacity: 0.9;
+}
+
+.hero .btn {
+  padding: 1.05rem 2.4rem;
+  font-size: 1.05rem;
+}
+
+/* Trois chiffres clés en bas à droite */
+.hero-facts {
+  display: flex;
+  gap: 2.5rem;
+  margin: 3rem 0 0;
+  padding: 1.5rem 0 0;
+  border-top: 1px solid rgba(244, 236, 223, 0.3);
+  list-style: none;
+  font-size: 0.95rem;
+}
+
+.hero-facts strong {
+  display: block;
+  font-family: var(--font-titre);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--safran);
+}
