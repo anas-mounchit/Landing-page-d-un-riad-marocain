@@ -573,3 +573,74 @@ main > .reviews-section {
   border: 0;
   filter: sepia(0.25) saturate(0.85);   /* teinte légèrement la carte aux couleurs du site */
 }
+
+/* ============================================================
+   12. FOOTER
+   ============================================================ */
+.site-footer {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 2.5rem;
+  padding: 4rem var(--marge-page) 2rem;
+  background-color: var(--encre);
+  color: var(--chaux);
+  /* la même frise que sous l'accueil, en haut du footer */
+  border-top: 10px solid transparent;
+  border-image: repeating-linear-gradient(
+    90deg,
+    var(--terre) 0 28px,
+    var(--safran) 28px 36px,
+    var(--zellige) 36px 64px,
+    var(--safran) 64px 72px
+  ) 10;
+}
+
+.footer-arabic {
+  margin-top: 0.75rem;
+  font-family: var(--font-arabe);
+  font-size: 1.6rem;
+  color: var(--safran);
+  text-align: left;          /* aligné comme le reste malgré dir="rtl" */
+}
+
+.footer-col h2 {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-texte);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--safran);
+}
+
+.footer-col p {
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+.site-footer a {
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--safran);
+  text-decoration: underline;
+}
+
+.social {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-note {
+  grid-column: 1 / -1;        /* la ligne prend toute la largeur de la grille */
+  margin: 1rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(244, 236, 223, 0.15);
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
