@@ -424,3 +424,143 @@ main > .rooms-section {
   font-weight: 400;
   color: var(--terre);
 }
+
+/* ============================================================
+   10. AVIS CLIENTS
+   ============================================================ */
+main > .reviews-section {
+  background-color: var(--zellige);
+  color: var(--chaux);
+}
+
+.reviews-section .section-head .section-number {
+  color: var(--safran);
+}
+
+.reviews {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+/* l'avis du milieu est décalé vers le bas : effet "mosaïque" */
+.review:nth-child(2) {
+  margin-top: 3rem;
+}
+
+.review {
+  position: relative;
+  margin: 0;
+  padding: 2.5rem 0 0;
+  border-top: 1px solid rgba(244, 236, 223, 0.25);
+}
+
+/* grand guillemet décoratif */
+.review::before {
+  content: "“";
+  position: absolute;
+  top: -0.6rem;
+  right: 0;
+  font-family: var(--font-titre);
+  font-size: 6rem;
+  line-height: 1;
+  color: var(--safran);
+}
+
+.review-rating {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--safran);
+  border-radius: 2px;
+  color: var(--safran);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.review blockquote {
+  margin: 0 0 1.25rem;
+  font-size: 1.15rem;
+  line-height: 1.55;
+}
+
+.review figcaption {
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+/* ============================================================
+   11. CONTACT : formulaire + carte
+   ============================================================ */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;   /* formulaire | carte */
+  gap: 3rem;
+}
+
+/* Le formulaire est lui-même une petite grille à 2 colonnes */
+.contact-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem 1rem;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  grid-column: span 2;        /* par défaut : toute la largeur */
+}
+
+.form-row--half {
+  grid-column: span 1;        /* arrivée et départ côte à côte */
+}
+
+.form-row label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.form-row input,
+.form-row select,
+.form-row textarea {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid #b9ab95;
+  border-radius: 2px;
+  background-color: #fbf7f0;
+  color: var(--encre);
+  font: inherit;              /* les champs prennent la police de la page */
+}
+
+.form-row textarea {
+  resize: vertical;
+}
+
+.form-row input:focus,
+.form-row select:focus,
+.form-row textarea:focus {
+  outline: 2px solid var(--safran);
+  outline-offset: 1px;
+  border-color: var(--terre);
+}
+
+.contact-form .btn {
+  justify-self: start;        /* le bouton ne s'étire pas sur toute la largeur */
+}
+
+.contact-map {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact-map address {
+  padding: 1.25rem 1.5rem;
+  border-left: 4px solid var(--terre);
+  background-color: var(--sable);
+  font-style: normal;
+  line-height: 1.7;
+}
