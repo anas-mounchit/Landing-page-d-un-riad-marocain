@@ -348,3 +348,79 @@ main > .hero {
   transform: translateX(-50%);
   white-space: nowrap;
 }
+
+/* ============================================================
+   9. CHAMBRES (cartes : Grid pour la rangée, Flexbox dans la carte)
+   ============================================================ */
+main > .rooms-section {
+  background-color: var(--sable);
+}
+
+.rooms {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);   /* 3 cartes de même largeur */
+  gap: 2rem;
+}
+
+.room-card {
+  display: flex;
+  flex-direction: column;     /* photo au-dessus, texte en dessous */
+  background-color: var(--chaux);
+  padding: 1rem 1rem 0;
+}
+
+/* Photo en forme d'arche, comme les portes du riad */
+.room-card img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 999px 999px 0 0;
+}
+
+.room-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;               /* le texte occupe toute la hauteur restante */
+  padding: 1.5rem 0.5rem 0;
+}
+
+.room-body h3 {
+  margin-bottom: 0.5rem;
+}
+
+.room-body > p {
+  color: var(--encre-douce);
+}
+
+/* Caractéristiques sur une ligne, séparées par un point */
+.room-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.room-features li + li::before {
+  content: "·";
+  margin-right: 1rem;
+  color: var(--terre);
+}
+
+/* Le prix est poussé tout en bas : les 3 prix sont alignés */
+.room-body .room-price {
+  margin: auto -1.5rem 0;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--sable);
+  color: var(--encre-douce);
+}
+
+.room-price strong {
+  font-family: var(--font-titre);
+  font-size: 1.7rem;
+  font-weight: 400;
+  color: var(--terre);
+}
